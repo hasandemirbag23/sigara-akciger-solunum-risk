@@ -1,0 +1,37 @@
+{
+  "name": "solunum-hastalik-risk-analizi",
+  "description": "Sigara kullanimi ve akciger olcumleri ile solunum hastaligi risk analizi (NHANES, RF, XGBoost)",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "start:tunnel": "expo start -c --tunnel",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "api": "node server/index.js",
+    "api:tunnel": "ngrok http 5050",
+    "model-api": ".venv/bin/python -m uvicorn server.model_service:app --host 0.0.0.0 --port 8000",
+    "train-models": ".venv/bin/python server/train_from_pdf.py",
+    "set-api-url": "node scripts/setApiBaseUrl.mjs",
+    "set-api-url:ngrok": "node scripts/setApiFromNgrok.mjs",
+    "compare-models": ".venv/bin/python server/compare_models.py",
+    "web:dev": "npm run dev --prefix web",
+    "web:build": "npm run build --prefix web"
+  },
+  "dependencies": {
+    "@expo/ngrok": "^4.1.3",
+    "cors": "^2.8.6",
+    "expo": "~54.0.33",
+    "expo-status-bar": "~3.0.9",
+    "express": "^5.2.1",
+    "react": "19.1.0",
+    "react-native": "0.81.5"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "localtunnel": "^2.0.2",
+    "typescript": "~5.9.2"
+  },
+  "private": true
+}

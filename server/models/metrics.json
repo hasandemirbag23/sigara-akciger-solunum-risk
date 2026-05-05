@@ -1,0 +1,176 @@
+{
+  "test_size": 3355,
+  "target_definition": "Hibrit risk: Yuksek=KOAH/amfizem veya tanisiz FEV1/FVC<0.60; Orta=astim veya tanisiz 0.60-0.70; Dusuk=diger. GOLD + NHANES tanisi.",
+  "majority_baseline_accuracy": 0.7487332339791356,
+  "class_distribution_test": {
+    "Dusuk Risk": 2512,
+    "Orta Risk": 644,
+    "Yuksek Risk": 199
+  },
+  "oran_rule_vs_clinical_agreement": 0.8459016393442623,
+  "data_leakage_checks": {
+    "target_uses_clinical_mcq": true,
+    "target_uses_gold_ratio_for_undiagnosed": true,
+    "iqr_clip_fit_on_train_only": true,
+    "smote_on_train_only": true
+  },
+  "decision_rule": "argmax_predict_proba",
+  "features": [
+    "FEV1",
+    "FVC",
+    "fev1_fvc_oran",
+    "PEF",
+    "FEF2575",
+    "sigara_100_mus",
+    "sigara_durumu",
+    "sigara_baslama_yasi",
+    "yas",
+    "cinsiyet"
+  ],
+  "models": {
+    "rf": {
+      "label": "Random Forest",
+      "accuracy": 0.8152011922503726,
+      "balanced_accuracy": 0.5933095348761849,
+      "macro_f1": 0.62392689875515,
+      "f1_by_class": [
+        0.8948858275146254,
+        0.5447619047619048,
+        0.43213296398891965
+      ],
+      "train_accuracy": 0.8658618376928237,
+      "train_test_accuracy_gap": 0.05066064544245108
+    },
+    "xgb": {
+      "label": "XGBoost + SMOTE",
+      "accuracy": 0.785096870342772,
+      "balanced_accuracy": 0.594544424327861,
+      "macro_f1": 0.6013429256336369,
+      "f1_by_class": [
+        0.8717948717948718,
+        0.5370531822144725,
+        0.39518072289156625
+      ],
+      "train_accuracy": 0.8315820851032119,
+      "train_test_accuracy_gap": 0.046485214760439875
+    }
+  },
+  "roc_auc": {
+    "labels": [
+      "Dusuk Risk",
+      "Orta Risk",
+      "Yuksek Risk"
+    ],
+    "rf": [
+      0.7750102001496022,
+      0.769626160730037,
+      0.835936654119775
+    ],
+    "xgb": [
+      0.7646749930110086,
+      0.7727165722350398,
+      0.8134828133060742
+    ]
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Dusuk Risk",
+      "Orta Risk",
+      "Yuksek Risk"
+    ],
+    "rf": [
+      [
+        2371,
+        94,
+        47
+      ],
+      [
+        321,
+        286,
+        37
+      ],
+      [
+        95,
+        26,
+        78
+      ]
+    ],
+    "xgb": [
+      [
+        2244,
+        171,
+        97
+      ],
+      [
+        299,
+        308,
+        37
+      ],
+      [
+        93,
+        24,
+        82
+      ]
+    ]
+  },
+  "feature_importance": [
+    {
+      "label": "FEV1",
+      "value": 0.06921093181041685
+    },
+    {
+      "label": "FVC",
+      "value": 0.06349821947694531
+    },
+    {
+      "label": "fev1_fvc_oran",
+      "value": 0.26348587521439276
+    },
+    {
+      "label": "PEF",
+      "value": 0.08097671176517336
+    },
+    {
+      "label": "FEF2575",
+      "value": 0.12906086704680714
+    },
+    {
+      "label": "sigara_100_mus",
+      "value": 0.04801034964535733
+    },
+    {
+      "label": "sigara_durumu",
+      "value": 0.08765145668162327
+    },
+    {
+      "label": "sigara_baslama_yasi",
+      "value": 0.14346984897438617
+    },
+    {
+      "label": "yas",
+      "value": 0.10281612074090067
+    },
+    {
+      "label": "cinsiyet",
+      "value": 0.011819618643997134
+    }
+  ],
+  "iqr_clip_bounds": {
+    "FEV1": [
+      657.5,
+      5509.5
+    ],
+    "FVC": [
+      906.75,
+      6808.75
+    ],
+    "PEF": [
+      1924.25,
+      13818.25
+    ],
+    "FEF2575": [
+      -589.75,
+      6656.25
+    ]
+  }
+}
